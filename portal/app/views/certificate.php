@@ -53,12 +53,12 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
   <div class="cert-border">
     <div class="cert-head">
       <div class="cert-kanji-banner">
-        <span>精力善用</span>
+        <span>押忍</span>
         <span class="cert-logo-circle"><?= e(club_setting('club_kanji', '柔道場')) ?></span>
-        <span>自他共栄</span>
+        <span>極真</span>
       </div>
       <h2><?= e($dojo) ?></h2>
-      <div class="cert-subhead">Kyu &amp; Dan Grading Assessment &amp; Equivalency Record</div>
+      <div class="cert-subhead">Kyu &amp; Dan Grading Assessment Record</div>
       <div class="small muted" style="margin-top:4px;">
         <?= e(club_setting('club_affiliation')) ?>
       </div>
@@ -86,7 +86,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <div class="val bold">
             <?= e(ucfirst(str_replace('-', ' ', $target['belt_rank']))) ?> Belt
             <?php if (!empty($target['mon_rank'])): ?>
-              <div class="small muted">Junior Mon: <?= e($target['mon_rank']) ?></div>
+              <div class="small muted">Junior: <?= e($target['mon_rank']) ?></div>
             <?php endif; ?>
             <?php if (!empty($target['advanced_track'])): ?>
               <span class="badge" style="background:var(--gold-bg); color:#92400E;">★ Advanced Grade</span>
@@ -110,7 +110,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <em>(<?= e($curGrade['equivalency'] ?? 'Kyokushin Grading Syllabus Standard') ?>)</em>
         </p>
         <p style="margin-bottom:6px;">
-          • <strong>Overall Shodan (1st Dan) Curriculum:</strong> Completed <strong><?= $stats['done'] ?> of <?= $stats['total'] ?> (<?= $stats['pct'] ?>%)</strong> cumulative syllabus items across Nage-waza, sequential Japanese recitation, Katame-waza, and Kata.
+          • <strong>Overall Shodan (1st Dan) Curriculum:</strong> Completed <strong><?= $stats['done'] ?> of <?= $stats['total'] ?> (<?= $stats['pct'] ?>%)</strong> cumulative syllabus items across kihon, ido-geiko, kata, and kumite.
         </p>
         <p style="margin-bottom:0;">
           • <strong>Recorded Activity:</strong> <strong><?= $trainStats['total_hours'] ?> hrs</strong> across <?= (int)$trainStats['total_sessions'] ?> logged training sessions · <strong><?= $fightStats['total'] ?> kumite / tournament bouts</strong> (<?= $fightStats['wins'] ?>W – <?= $fightStats['losses'] ?>L).
