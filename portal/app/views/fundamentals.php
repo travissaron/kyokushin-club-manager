@@ -29,10 +29,8 @@
     </ul>
   </div>
   <div class="card">
-    <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
-      <img src="<?= e(asset('img/sosai-tribute.jpg')) ?>?v=<?= APP_VERSION ?>" alt="Sumi-e tribute portrait — Sosai Masutatsu Oyama" width="76" height="76" style="border-radius:10px; border:1px solid var(--border); object-fit:cover; flex-shrink:0;" loading="lazy">
-      <h2 style="margin:0;"><?= e($dojoKun['founder']['name']) ?></h2>
-    </div>
+    <img src="<?= e(asset('img/sosai-tribute.jpg')) ?>?v=<?= APP_VERSION ?>" alt="Sumi-e tribute portrait — Sosai Masutatsu Oyama" style="width:100%; max-height:240px; object-fit:cover; object-position:center 22%; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; display:block;" loading="lazy">
+    <h2><?= e($dojoKun['founder']['name']) ?></h2>
     <p><?= e($dojoKun['founder']['summary']) ?></p>
     <blockquote style="margin:12px 0 0; padding:10px 14px; border-left:3px solid var(--accent); background:var(--bg-alt, #f7f9f8);">
       "<?= e($dojoKun['founder']['quote']) ?>"
