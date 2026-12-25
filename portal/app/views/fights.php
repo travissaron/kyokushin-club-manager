@@ -58,7 +58,7 @@ $ctxComp = $lastFightCtx['competition'] ?? '';
 $ctxDiv = $lastFightCtx['division'] ?? '';
 $ctxWeight = isset($lastFightCtx['weight_kg']) && $lastFightCtx['weight_kg'] !== null ? (string)$lastFightCtx['weight_kg'] : '';
 $ctxRuleset = $lastFightCtx['ruleset'] ?? 'Knockdown';
-$ctxRulesetVer = $lastFightCtx['ruleset_version'] ?? '2025-01 (2025–2028 Cycle · Yuko restored)';
+$ctxRulesetVer = $lastFightCtx['ruleset_version'] ?? 'IKO Knockdown (Bare-Knuckle, No Face Punches)';
 $ctxUserRank = !empty($lastFightCtx['user_rank']) ? $lastFightCtx['user_rank'] : $defaultUserRank;
 $byLevel = $fightStats['by_level'] ?? [];
 $byDivision = $fightStats['by_division'] ?? [];
@@ -72,10 +72,10 @@ $levelOrderDisplay = [
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Fight Record
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Kumite &amp; Tournament Record
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Kumite &amp; Tournament Record
   <?php endif; ?>
 </div>
 

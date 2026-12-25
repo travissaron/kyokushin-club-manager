@@ -15,15 +15,14 @@
 $isOther = ((int)$targetUser['id'] !== (int)$user['id']);
 $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 $activityTypes = [
-    'Dojo Mat Session',
+    'Dojo Class (Kihon / Kata)',
     'Kumite / Sparring',
-    'Kata Practice',
+    'Bagwork &amp; Conditioning',
     'Weights / Strength & Conditioning',
     'Power & Explosive Conditioning',
     'Running / Cardio / Roadwork',
     'Mobility / Stretching / Recovery',
-    'Cross-Training (BJJ / Wrestling / MMA)',
-    'Grading Seminar / Coaching Clinic',
+    'Grading Seminar / Clinic',
 ];
 
 $lw = $perfSummary['latest_weight'] ?? null;
@@ -41,10 +40,10 @@ $strengthTemplates = $strengthTemplates ?? [];
 
 <div class="crumbs">
   <?php if ($isOther): ?>
-    <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
+    <a href="<?= e(url('/admin')) ?>"><?= e(term('nav_instructor_portal')) ?></a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Training &amp; Performance Log
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Training, Strength &amp; Performance Log
+    <a href="<?= e(url('/')) ?>"><?= e(term('nav_curriculum')) ?></a> &nbsp;/&nbsp; Training, Strength &amp; Performance Log
   <?php endif; ?>
 </div>
 
@@ -577,7 +576,7 @@ $strengthTemplates = $strengthTemplates ?? [];
 
         <label>
           Location (Dojo / Club / Gym / Venue)
-          <input type="text" name="location" list="training-locations" placeholder="e.g. <?= e(club_setting('club_location', 'Main Dojo')) ?>, Strength Gym" class="input-text">
+          <input type="text" name="location" list="training-locations" placeholder="e.g. <?= e(club_setting('club_location', term('venue'))) ?>, Strength Gym" class="input-text">
           <datalist id="training-locations">
             <option value="<?= e(club_setting('club_location', club_setting('club_name'))) ?>"></option>
             <option value="State / National Training Centre"></option>
