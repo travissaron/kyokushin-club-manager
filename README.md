@@ -9,3 +9,20 @@ Part of the **DoGymPortal** sovereign martial arts portal ecosystem, released un
 ./run-local.sh
 ```
 Then visit `http://localhost:8080/portal/setup` to create the Head Instructor account.
+
+## Exporting & Importing Data (Governing Body / Federation Sync)
+
+All club records are stored in a standard SQLite database (`portal/data/kyokushin.sqlite`). You can export or import CSVs directly using the `sqlite3` CLI (or download a full database snapshot from **Admin → Club Settings & Updates**):
+
+```bash
+# 1. Always back up first
+sqlite3 portal/data/kyokushin.sqlite ".backup 'backups/pre-sync.sqlite'"
+
+# 2. Export members, grading certifications, or fight records to CSV
+sqlite3 -header -csv portal/data/kyokushin.sqlite "SELECT id, name, email, belt_rank, created_at FROM users;" > members.csv
+sqlite3 -header -csv portal/data/kyokushin.sqlite "SELECT * FROM grade_certifications;" > gradings.csv
+sqlite3 -header -csv portal/data/kyokushin.sqlite "SELECT * FROM fight_records;" > fights.csv
+
+# 3. Import a governing-body CSV into a staging table for reconciliation
+sqlite3 portal/data/kyokushin.sqlite ".mode csv" ".import federation_roster.csv staging_federation"
+```
