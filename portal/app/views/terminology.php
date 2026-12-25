@@ -1,42 +1,42 @@
+<?php /** @var array $terms */ ?>
+<section class="page-head">
+  <div class="eyebrow">Terminology · 用語 · Dojo Japanese</div>
+  <h1>Kyokushin Japanese Terminology Glossary</h1>
+  <p class="lede">
+    Class protocol, commands, training concepts, directions, counting, and knockdown refereeing calls.
+  </p>
+</section>
+
 <?php
-/** @var array $user @var array $terms */
+$grouped = [];
+foreach ($terms as $t) {
+    $cat = $t['cat'] ?? 'General';
+    $grouped[$cat][] = $t;
+}
 ?>
 
-<div class="crumbs">
-  <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Terminology &amp; Referee Rules
-</div>
-
-<div class="mod-head">
-  <div class="eyebrow">Dojo Vocabulary &amp; Competition Rules · 用語集</div>
-  <h1>Japanese Terminology &amp; Referee Signals</h1>
-  <p class="lede">
-    Essential Japanese terms, commands, and referee rules required for Senior Kyu and Dan examinations.
-  </p>
-</div>
-
-<div class="panel">
-  <div class="search-wrap">
-    <input type="text" id="term-search" placeholder="Search terminology (Japanese, Romaji, English)..." class="term-search-box">
+<?php foreach ($grouped as $cat => $items): ?>
+  <div class="card" style="margin-bottom:18px;">
+    <h2><?= e($cat) ?></h2>
+    <div class="table-wrap" style="overflow-x:auto;">
+      <table class="data-table" style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="text-align:left; padding:8px 12px; border-bottom:1px solid var(--border);">Romaji</th>
+            <th style="text-align:left; padding:8px 12px; border-bottom:1px solid var(--border);">Japanese</th>
+            <th style="text-align:left; padding:8px 12px; border-bottom:1px solid var(--border);">English</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($items as $t): ?>
+            <tr>
+              <td style="padding:8px 12px; border-bottom:1px solid var(--border); font-weight:600;"><?= e($t['rom']) ?></td>
+              <td style="padding:8px 12px; border-bottom:1px solid var(--border);"><?= e($t['jp']) ?></td>
+              <td style="padding:8px 12px; border-bottom:1px solid var(--border);"><?= e($t['en']) ?></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   </div>
-
-  <div class="throw-table-wrap">
-    <table class="throw-table" id="terms-table">
-      <thead>
-        <tr>
-          <th>Kanji / Kana</th>
-          <th>Rōmaji</th>
-          <th>English Meaning</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php foreach ($terms as $t): ?>
-        <tr class="term-row">
-          <td class="kanji-col bold"><?= e($t['jp']) ?></td>
-          <td class="bold"><?= e($t['rom']) ?></td>
-          <td><?= e($t['en']) ?></td>
-        </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  </div>
-</div>
+<?php endforeach; ?>

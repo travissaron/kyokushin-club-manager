@@ -35,7 +35,7 @@ function render(string $view, array $vars = []): void {
 
   <header class="topbar <?= $currentUser ? 'has-subnav' : '' ?>" role="banner">
     <div class="topbar-brand">
-      <a class="wordmark" href="<?= e(url('/')) ?>">
+      <a class="wordmark" href="<?= e($currentUser ? url('/') : (rtrim(dirname(BASE_PATH), '/') . '/')) ?>">
         <span class="kanji-mark" aria-hidden="true"><?= e(club_setting('club_kanji', '柔道場')) ?></span>
         <span><?= e(club_setting('club_wordmark_main', 'Judo')) ?><span class="dot">.</span><span class="sub"><?= e(club_setting('club_wordmark_sub', 'Club')) ?></span></span>
       </a>
@@ -127,22 +127,19 @@ function render(string $view, array $vars = []): void {
       <button type="button" class="a11y-chip" data-a11y-toggle="motion" aria-pressed="false">Reduce Motion</button>
       <button type="button" class="a11y-chip" data-a11y-toggle="reset">Reset</button>
       <?php if ($currentUser): ?>
-        <a href="<?= e(url('/adaptive')) ?>" class="small bold" style="margin-left:4px;">Adaptive Judo Hub &rarr;</a>
+        <a href="<?= e(url('/adaptive')) ?>" class="small bold" style="margin-left:4px;">Adaptive Kyokushin Hub &rarr;</a>
       <?php endif; ?>
     </div>
   </div>
 
   <?php if ($currentUser && empty($_SESSION['kiosk_unlocked']) && !in_array($currentUser['role'] ?? 'member', ['store', 'event_guest'], true)): ?>
   <nav class="subnav-bar" aria-label="Technical Curriculum Navigation">
-    <span class="subnav-label">Curriculum · 技</span>
-    <a href="<?= e(url('/fundamentals')) ?>" class="<?= ($view === 'fundamentals') ? 'active' : '' ?>" <?= ($view === 'fundamentals') ? 'aria-current="page"' : '' ?>>Fundamentals</a>
-    <a href="<?= e(url('/gokyo')) ?>" class="<?= ($view === 'gokyo') ? 'active' : '' ?>" <?= ($view === 'gokyo') ? 'aria-current="page"' : '' ?>>Gokyo (40)</a>
-    <a href="<?= e(url('/katame')) ?>" class="<?= ($view === 'katame') ? 'active' : '' ?>" <?= ($view === 'katame') ? 'aria-current="page"' : '' ?>>Katame-Waza</a>
-    <a href="<?= e(url('/newaza')) ?>" class="<?= ($view === 'newaza') ? 'active' : '' ?>" <?= ($view === 'newaza') ? 'aria-current="page"' : '' ?>>Ne-Waza</a>
-    <a href="<?= e(url('/shimmeisho')) ?>" class="<?= ($view === 'shimmeisho') ? 'active' : '' ?>" <?= ($view === 'shimmeisho') ? 'aria-current="page"' : '' ?>>Shimmeisho-no-Waza</a>
-    <a href="<?= e(url('/additional-waza')) ?>" class="<?= ($view === 'additional_waza') ? 'active' : '' ?>" <?= ($view === 'additional_waza') ? 'aria-current="page"' : '' ?>>Additional Waza</a>
-    <a href="<?= e(url('/kata')) ?>" class="<?= ($view === 'kata') ? 'active' : '' ?>" <?= ($view === 'kata') ? 'aria-current="page"' : '' ?>>Kata</a>
-    <a href="<?= e(url('/historical')) ?>" class="<?= ($view === 'historical') ? 'active' : '' ?>" <?= ($view === 'historical') ? 'aria-current="page"' : '' ?>>Historical Forms</a>
+    <span class="subnav-label">Curriculum · 極真</span>
+    <a href="<?= e(url('/fundamentals')) ?>" class="<?= ($view === 'fundamentals') ? 'active' : '' ?>" <?= ($view === 'fundamentals') ? 'aria-current="page"' : '' ?>>Dojo Kun &amp; Etiquette</a>
+    <a href="<?= e(url('/kihon')) ?>" class="<?= ($view === 'kihon') ? 'active' : '' ?>" <?= ($view === 'kihon') ? 'aria-current="page"' : '' ?>>Kihon (Basics)</a>
+    <a href="<?= e(url('/ido-geiko')) ?>" class="<?= ($view === 'ido_geiko') ? 'active' : '' ?>" <?= ($view === 'ido_geiko') ? 'aria-current="page"' : '' ?>>Ido-Geiko</a>
+    <a href="<?= e(url('/kata')) ?>" class="<?= ($view === 'kata') ? 'active' : '' ?>" <?= ($view === 'kata') ? 'aria-current="page"' : '' ?>>Kata &amp; Bunkai</a>
+    <a href="<?= e(url('/kumite')) ?>" class="<?= ($view === 'kumite') ? 'active' : '' ?>" <?= ($view === 'kumite') ? 'aria-current="page"' : '' ?>>Kumite &amp; Tameshiwari</a>
     <a href="<?= e(url('/adaptive')) ?>" class="<?= ($view === 'adaptive') ? 'active' : '' ?>" <?= ($view === 'adaptive') ? 'aria-current="page"' : '' ?>>Adaptive</a>
     <a href="<?= e(url('/officiating')) ?>" class="<?= ($view === 'officiating') ? 'active' : '' ?>" <?= ($view === 'officiating') ? 'aria-current="page"' : '' ?>>Refereeing &amp; Coaching</a>
     <a href="<?= e(url('/terminology')) ?>" class="<?= ($view === 'terminology') ? 'active' : '' ?>" <?= ($view === 'terminology') ? 'aria-current="page"' : '' ?>>Terminology</a>
@@ -161,31 +158,34 @@ function render(string $view, array $vars = []): void {
   <footer class="site-footer" role="contentinfo">
     <div class="footer-mottos">
       <div class="motto-item">
-        <span class="kanji">精力善用</span>
-        <span class="romaji">Seiryoku Zen'yō</span>
-        <span class="en">Maximum Efficiency, Minimum Effort</span>
+        <span class="kanji">押忍</span>
+        <span class="romaji">Osu (Oshi · Shinobu)</span>
+        <span class="en">Patience, Determination &amp; Perseverance</span>
       </div>
       <div class="motto-divider">·</div>
       <div class="motto-item">
-        <span class="kanji">自他共栄</span>
-        <span class="romaji">Jita Kyōei</span>
-        <span class="en">Mutual Welfare &amp; Benefit</span>
+        <span class="kanji">極真</span>
+        <span class="romaji">Kyokushin</span>
+        <span class="en">The Ultimate Truth</span>
       </div>
       <div class="motto-divider">·</div>
       <div class="motto-item">
-        <span class="kanji">剛く 優しく 美しく</span>
-        <span class="romaji">Tsuyoku · Yasashiku · Utsukushiku</span>
-        <span class="en">Be Strong, Be Gentle, Be Beautiful</span>
+        <span class="kanji">石上十年</span>
+        <span class="romaji">Sekijo Jū-nen</span>
+        <span class="en">Ten Years on a Rock · Never Give Up</span>
       </div>
     </div>
     <div class="footer-legal">
       <div class="footer-hanko">
         <img src="<?= e(club_image('kakuin')) ?>?v=<?= APP_VERSION ?>" alt="<?= e($clubName) ?> Kaku-in Seal" width="46" height="46" class="hanko-seal-stamp" loading="lazy">
-        <span><?= e(club_setting('kakuin_label', 'Official Dojo Kaku-in · 柔道場角印')) ?></span>
+        <span><?= e(club_setting('kakuin_label', 'Official Dojo Kaku-in · 極真道場角印')) ?></span>
       </div>
       <span><?= e($clubName) ?> · <?= e(club_setting('footer_note')) ?> · <a href="<?= e(url('/verify')) ?>">Verify a Certificate</a></span>
-      <span style="margin-left:auto; font-weight:500;">Judo Club Manager v<?= e(APP_VERSION) ?></span>
+      <span style="margin-left:auto; font-weight:500;">Kyokushin Club Manager v<?= e(APP_VERSION) ?></span>
     </div>
+    <p class="small muted" style="margin:8px 0 0; font-size:0.78rem;">
+      Curriculum structure informed by publicly available Kyokushin Karate syllabi (including IKO-1 / WKO Shinkyokushinkai standards and the Kyokushin Karate Gold Coast Inc. v2021.1 reference syllabus). Independent open-source software — not affiliated with, endorsed by, or representing Kyokushin Karate Gold Coast Inc., IKO Kyokushinkaikan, or WKO Shinkyokushinkai.
+    </p>
   </footer>
 
   <script src="<?= e(asset('app.js')) ?>?v=<?= APP_VERSION ?>"></script>

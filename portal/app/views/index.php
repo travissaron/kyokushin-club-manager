@@ -8,25 +8,25 @@ $discRanks = user_discipline_ranks($user);
 $bday = user_birthday_status($user);
 ?>
 
-<!-- The Three Core Mottos of Judo in Prominent Calligraphy -->
+<!-- The Three Core Principles of Kyokushin in Prominent Calligraphy -->
 <section class="motto-showcase">
   <div class="motto-card">
-    <div class="motto-kanji">精力善用</div>
-    <div class="motto-romaji">Seiryoku Zen'yō</div>
-    <div class="motto-trans">Maximum Efficiency, Minimum Effort</div>
-    <div class="motto-sub">Jigoro Kano · Shihan (1860–1938)</div>
+    <div class="motto-kanji">押忍</div>
+    <div class="motto-romaji">Osu (Oshi · Shinobu)</div>
+    <div class="motto-trans">Patience, Determination &amp; Perseverance</div>
+    <div class="motto-sub">The Spirit of Kyokushin Karate</div>
   </div>
   <div class="motto-card">
-    <div class="motto-kanji">自他共栄</div>
-    <div class="motto-romaji">Jita Kyōei</div>
-    <div class="motto-trans">Mutual Welfare &amp; Benefit</div>
-    <div class="motto-sub">Jigoro Kano · Shihan (1860–1938)</div>
+    <div class="motto-kanji">極真精神</div>
+    <div class="motto-romaji">Kyoku · Shin · Kai</div>
+    <div class="motto-trans">The Ultimate Truth Through Hard Training</div>
+    <div class="motto-sub">Sosai Masutatsu Oyama (1923–1994)</div>
   </div>
   <div class="motto-card motto-fukuda">
-    <div class="motto-kanji">剛く 優しく 美しく</div>
-    <div class="motto-romaji">Tsuyoku · Yasashiku · Utsukushiku</div>
-    <div class="motto-trans">Be Strong · Be Gentle · Be Beautiful</div>
-    <div class="motto-sub">Keiko Fukuda · Shihan (10th Dan US / 9th Dan Kodokan, 1913–2013)</div>
+    <div class="motto-kanji">石上十年</div>
+    <div class="motto-romaji">Sekijo Jū-nen</div>
+    <div class="motto-trans">Ten Years on a Rock · Never Give Up</div>
+    <div class="motto-sub">Kyokushin Dojo Kun (Oath)</div>
   </div>
 </section>
 
@@ -38,7 +38,7 @@ $bday = user_birthday_status($user);
       <?php if ($bday['fulfilled']): ?>
         <span>🎂🥋 Birthday Throws Tradition fulfilled for <?= (int)$bday['year'] ?> (<strong><?= (int)$bday['age'] ?> throws</strong>)!</span>
       <?php else: ?>
-        <span>Judo tradition: be thrown by the class <strong><?= (int)$bday['age'] ?> times</strong> (once for each year of your age)!</span>
+        <span>Dojo birthday tradition: complete <strong><?= (int)$bday['age'] ?> kicks, punches or push-ups</strong> (one for each year of your age)!</span>
       <?php endif; ?>
     </div>
     <?php if (!$bday['fulfilled']): ?>
@@ -142,26 +142,26 @@ $bday = user_birthday_status($user);
       </div>
     </div>
     <div class="pathway-box">
-      <strong>1. Sequential Japanese Recitation (U13+)</strong>
+      <strong>1. Minimum Training Hours &amp; Consistency</strong>
       <ul>
-        <li>When the assessor or panel calls <em>"Now perform the required Go-Kyu"</em>, candidates U13 and above recite each throw in Japanese and execute in canonical order.</li>
-        <li>For Kids under 13, examiners may call the throw and assist with left/right sides.</li>
+        <li>Each Kyu and Dan grade lists a minimum training-hour benchmark (from 30 hrs at 10th Kyu to 200 hrs for Shodan).</li>
+        <li>Candidates are expected to be conversant with requirements up to two grades prior.</li>
       </ul>
     </div>
     <div class="pathway-box">
-      <strong>2. Standard &amp; Advanced Grade Tracks</strong>
+      <strong>2. Kihon, Kata, Bunkai &amp; Kumite</strong>
       <ul>
-        <li>Candidates performing prescribed Kata (e.g. <strong>Kodomo-no-Kata</strong> for Kids, or extra Nage/Katame sets for Seniors) earn an <strong>Advanced Grade</strong>.</li>
-        <li>If the Advanced Kata is not passed, the student still receives their Standard Grade with constructive guidance.</li>
+        <li>Gradings assess <strong>Kihon</strong> (basics), <strong>Ido-geiko</strong> (moving basics), <strong>Kata &amp; Bunkai</strong>, <strong>Self-Defence</strong>, and <strong>Kumite</strong>.</li>
+        <li>From 10th Kyu to Shodan, students also submit the grade's <strong>Grading Questionnaire / Essay</strong>.</li>
       </ul>
     </div>
     <div class="pathway-box" style="margin-bottom:0;">
-      <strong>3. Four Progression Pathways</strong>
+      <strong>3. Conditioning &amp; Readiness</strong>
       <ul>
-        <li><strong>Contest</strong>: Min 6 mo · 30/50/100 pts</li>
-        <li><strong>Knowledge</strong>: Min 9 mo · Full technical, kata &amp; refereeing</li>
-        <li><strong>Batsugun (抜群)</strong>: Consecutive wins <strong>by Ippon</strong> vs equal/higher rank (time waived)</li>
-        <li><strong>Complete</strong>: Combined Contest + Knowledge mastery</li>
+        <li><strong>7th Kyu</strong>: 50 push-ups, 50 sit-ups, 50 squats</li>
+        <li><strong>4th Kyu</strong>: 2× (50 / 50 / 50)</li>
+        <li><strong>2nd Kyu</strong>: 3× (50 / 50 / 50)</li>
+        <li><strong>Shodan</strong>: 4× (50 / 50 / 50) + 4-station Tameshiwari + 20-round Kumite</li>
       </ul>
       <div class="small muted" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">
         <strong>Your Readiness (<?= e($nextGrade['name']) ?>):</strong>
@@ -181,7 +181,7 @@ $bday = user_birthday_status($user);
     <div>
       <h2>The Grading Syllabus</h2>
       <p class="section-note">
-        Matched to Judo Australia (JA) and university/senior club standards so that a pass equates to recognized national technical requirements.
+        10th Kyu through Shodan progression covering Kihon, Ido-geiko, Kata, Kumite, and Grading Questionnaires (informed by IKO-1 / WKO / Gold Coast 2021.1 reference standards; independent &amp; unaffiliated).
         Cards clearly indicate your <strong>Previous</strong>, <strong>Current</strong>, and <strong>Next Target</strong> grades.
       </p>
     </div>
@@ -252,81 +252,74 @@ $bday = user_birthday_status($user);
 <section class="libraries-section">
   <h2>Technical Reference Libraries &amp; Logs</h2>
   <div class="lib-grid">
-    <a href="<?= e(url('/gokyo')) ?>" class="lib-card">
+    <a href="<?= e(url('/fundamentals')) ?>" class="lib-card">
+      <div class="lib-icon">⛩️</div>
+      <div class="lib-content">
+        <h3>Dojo Kun, Etiquette &amp; Osu</h3>
+        <p>The 7-line Kyokushin Dojo Oath (English &amp; Japanese), floor etiquette, and Sosai Oyama's history.</p>
+      </div>
+    </a>
+    <a href="<?= e(url('/kihon')) ?>" class="lib-card">
       <div class="lib-icon">🥋</div>
       <div class="lib-content">
-        <h3>Gokyo-no-Waza (40 Throws)</h3>
-        <p>All 5 traditional groups numbered 1–8 for sequential recitation with Kodokan video timestamps.</p>
+        <h3>Kihon (Stances, Strikes, Blocks &amp; Kicks)</h3>
+        <p>All 14 Dachi stances, hand &amp; leg weapons, Tsuki, Uchi, Uke, and Geri techniques by grade.</p>
       </div>
     </a>
-    <a href="<?= e(url('/katame')) ?>" class="lib-card">
-      <div class="lib-icon">🤼</div>
-      <div class="lib-content">
-        <h3>Katame-Waza Groundwork</h3>
-        <p>Pins (Osaekomi), Strangles (Shime), and Joint Locks (Kansetsu) with escapes &amp; turnovers.</p>
-      </div>
-    </a>
-    <a href="<?= e(url('/newaza')) ?>" class="lib-card">
+    <a href="<?= e(url('/ido-geiko')) ?>" class="lib-card">
       <div class="lib-icon">🔄</div>
       <div class="lib-content">
-        <h3>Ne-Waza (Guard Passes &amp; Roll Overs)</h3>
-        <p>Moving past the legs (Ashi-nuki / Gādo Pasu) and turtle/prone turnovers (Kame-tori / Kaeshi).</p>
-      </div>
-    </a>
-    <a href="<?= e(url('/shimmeisho')) ?>" class="lib-card">
-      <div class="lib-icon">⚡</div>
-      <div class="lib-content">
-        <h3>Shimmeisho-no-Waza &amp; Kodokan 67 / 100</h3>
-        <p>UWA Judo Shimmeisho-no-Waza, Kodokan 67 (less Gokyo) and 2017 Kodokan 100 taxonomy.</p>
-      </div>
-    </a>
-    <a href="<?= e(url('/additional-waza')) ?>" class="lib-card">
-      <div class="lib-icon">🔗</div>
-      <div class="lib-content">
-        <h3>Additional Waza (Renraku, Kaeshi, Atemi &amp; Kappō)</h3>
-        <p>Combinations into/out of every Gokyo, counters against/resulting each Gokyo, Atemi-Waza &amp; Kyūsho, and Kappō.</p>
+        <h3>Ido-Geiko, Ibuki &amp; Combinations</h3>
+        <p>Moving basics, Ibuki &amp; Nogare breathing, Renraku, Juji Kata, Kuzushi, and Ryusui.</p>
       </div>
     </a>
     <a href="<?= e(url('/kata')) ?>" class="lib-card">
       <div class="lib-icon">📜</div>
       <div class="lib-content">
-        <h3>Kodokan Kata &amp; 2026 Kagami Biraki</h3>
-        <p>2026 Kodokan Kagami Biraki videos, Kodomo, Nage, Gō, Seiryoku Zen'yō, Itsutsu &amp; Koshiki-no-Kata.</p>
+        <h3>Kyokushin Kata &amp; Bunkai</h3>
+        <p>Taikyoku 1–3 (+ Ura), Sokugi 1–3, Pinan 1–5, Sanchin, Gekisai, Yantsu, Saiha, Tensho &amp; senior forms.</p>
       </div>
     </a>
-    <a href="<?= e(url('/historical')) ?>" class="lib-card">
-      <div class="lib-icon" aria-hidden="true">🏯</div>
+    <a href="<?= e(url('/kumite')) ?>" class="lib-card">
+      <div class="lib-icon">🥊</div>
       <div class="lib-content">
-        <h3>Historical Forms (Koryū Lineage)</h3>
-        <p>Tenjin Shin'yō-ryū Jūjutsu, Kappō &amp; Tenshin Shōden Katori Shintō-ryū classical curricula.</p>
+        <h3>Kumite, Conditioning &amp; Tameshiwari</h3>
+        <p>2-to-20 round Kumite progression, 50/50/50 conditioning benchmarks, and 4-station board breaking.</p>
       </div>
     </a>
     <a href="<?= e(url('/adaptive')) ?>" class="lib-card">
       <div class="lib-icon" aria-hidden="true">♿</div>
       <div class="lib-content">
-        <h3>Adaptive Judo &amp; Accessibility</h3>
-        <p>Extended descriptions, full subtitles, bilingual English/Japanese Braille companion booklet &amp; display settings.</p>
+        <h3>Adaptive Kyokushin &amp; Accessibility</h3>
+        <p>Wheelchair/mobility, visual, hearing, neurodivergent, and limb-difference training &amp; grading pathways.</p>
       </div>
     </a>
     <a href="<?= e(url('/officiating')) ?>" class="lib-card">
       <div class="lib-icon">⚖️</div>
       <div class="lib-content">
-        <h3>Refereeing &amp; Coaching</h3>
-        <p>IJF Sport &amp; Organisation Rules PDF, Judo Australia Refereeing, and Coach Accreditation.</p>
+        <h3>Knockdown Refereeing &amp; Coaching</h3>
+        <p>Ippon, Waza-ari, Chui, Genten, Hansoku, Hantei, Enchosen, and coaching accreditation pathway.</p>
+      </div>
+    </a>
+    <a href="<?= e(url('/terminology')) ?>" class="lib-card">
+      <div class="lib-icon">📖</div>
+      <div class="lib-content">
+        <h3>Japanese Terminology Glossary</h3>
+        <p>Class protocol, commands, counting, directions, body targets, and knockdown refereeing terms.</p>
       </div>
     </a>
     <a href="<?= e(url('/fights')) ?>" class="lib-card">
       <div class="lib-icon">🏆</div>
       <div class="lib-content">
-        <h3>Shiai Fight Record</h3>
-        <p>Competition bouts with dual classical &amp; modern scoring (Ippon, Waza-ari, Yuko, Koka, Chui, Shido).</p>
+        <h3>Tournament &amp; Kumite Record</h3>
+        <p>Track knockdown tournament bouts, divisions, round outcomes, and coaching notes.</p>
       </div>
     </a>
     <a href="<?= e(url('/training')) ?>" class="lib-card">
       <div class="lib-icon">📓</div>
       <div class="lib-content">
         <h3>Training &amp; Conditioning Log</h3>
-        <p>Log mat attendance, randori, kata practice, weights, running, and cross-training hours.</p>
+        <p>Log mat hours toward your next Kyu/Dan requirement, conditioning, kata, and weights.</p>
       </div>
     </a>
     <a href="<?= e(url('/kiosk')) ?>" class="lib-card">
