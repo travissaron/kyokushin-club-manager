@@ -37,7 +37,7 @@
     <div class="cert-field-row">
       <label>
         Club / Dojo Full Name
-        <input type="text" name="club_name" value="<?= e($settings['club_name']) ?>" required class="input-text" placeholder="e.g. Kodokan City Judo Club">
+        <input type="text" name="club_name" value="<?= e($settings['club_name']) ?>" required class="input-text" placeholder="e.g. Pacific Kyokushin Dojo">
       </label>
       <label>
         Kanji / Japanese Mark
@@ -45,14 +45,14 @@
       </label>
       <label>
         Header Badge / Motto Tagline
-        <input type="text" name="club_badge" value="<?= e($settings['club_badge']) ?>" class="input-text" placeholder="e.g. Kodokan Judo · 講道館柔道">
+        <input type="text" name="club_badge" value="<?= e($settings['club_badge']) ?>" class="input-text" placeholder="e.g. Kyokushin Karate · 極真会">
       </label>
     </div>
 
     <div class="cert-field-row">
       <label>
         Wordmark Primary Text
-        <input type="text" name="club_wordmark_main" value="<?= e($settings['club_wordmark_main']) ?>" required class="input-text" placeholder="Judo">
+        <input type="text" name="club_wordmark_main" value="<?= e($settings['club_wordmark_main']) ?>" required class="input-text" placeholder="Kyokushin">
       </label>
       <label>
         Wordmark Secondary Text
@@ -60,7 +60,7 @@
       </label>
       <label>
         Browser Page Title Suffix
-        <input type="text" name="portal_title" value="<?= e($settings['portal_title']) ?>" required class="input-text" placeholder="Judo Club Grading &amp; Training Portal">
+        <input type="text" name="portal_title" value="<?= e($settings['portal_title']) ?>" required class="input-text" placeholder="Kyokushin Club Grading &amp; Training Portal">
       </label>
     </div>
 
@@ -155,7 +155,7 @@
           <div class="small muted">
             Displayed on the public landing page beside the welcome introduction.
             <?php if (!empty($settings['landing_poster_path'])): ?>
-              <br><label style="flex-direction:row; gap:6px; margin-top:6px; font-weight:500;"><input type="checkbox" name="reset_poster" value="1"> Reset to Gokyo poster</label>
+              <br><label style="flex-direction:row; gap:6px; margin-top:6px; font-weight:500;"><input type="checkbox" name="reset_poster" value="1"> Reset to Kyokushin poster</label>
             <?php endif; ?>
           </div>
         </div>

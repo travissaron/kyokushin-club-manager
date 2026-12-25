@@ -1,7 +1,7 @@
 <?php
 /** @var array $user @var array $fields */
 $isSensei = user_is_sensei($user);
-$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Judo Club');
+$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Kyokushin Dojo');
 $currentGroups = array_filter(array_map('trim', explode(',', (string)($user['teaching_groups'] ?? ''))));
 $allTeachingGroups = ['Kids', 'Teens', 'Adults', 'Performance', 'All'];
 $hankoUrl = !empty($user['hanko_path']) ? asset($user['hanko_path']) : club_image('sensei_hanko');
@@ -22,7 +22,7 @@ $weightClasses = judo_weight_classes();
   <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
     <?= user_avatar_html($user, 82) ?>
     <div>
-      <div class="eyebrow">Judoka &amp; Instructor Profile · 履歴書</div>
+      <div class="eyebrow">Karateka &amp; Instructor Profile · 履歴書</div>
       <h1 style="margin-bottom:6px;"><?= e($user['name']) ?></h1>
       <p class="lede" style="margin-bottom:0;">
         Account Role: <strong><?= e(format_user_role_badge($user)) ?></strong> ·
@@ -83,7 +83,7 @@ $weightClasses = judo_weight_classes();
             <small class="muted">
               <?php if ($ageInfo['has_dob']): ?>
                 <strong><?= e($ageInfo['badge_text']) ?></strong>
-                <?= $ageInfo['is_veteran'] ? ' — Eligible for IJF / JA Veterans (Masters) competition.' : '' ?>
+                <?= $ageInfo['is_veteran'] ? ' — Eligible for Kyokushin Veterans (35+) division.' : '' ?>
               <?php else: ?>
                 Used to identify Veterans / Masters (30+ M1/F1–M11/F11) and Cadet/Junior divisions.
               <?php endif; ?>
@@ -101,12 +101,12 @@ $weightClasses = judo_weight_classes();
             <input type="date" name="tora_ryu_start_date" value="<?= e($user['tora_ryu_start_date'] ?? '') ?>" class="input-text">
           </label>
           <label>
-            Beginning Date in Judo (Overall)
+            Beginning Date in Kyokushin / Martial Arts
             <input type="date" name="judo_start_date" value="<?= e($user['judo_start_date'] ?? '') ?>" class="input-text">
           </label>
           <label>
             Previous Sensei(s) &amp; Dojo Lineage
-            <input type="text" name="previous_senseis" value="<?= e($user['previous_senseis'] ?? '') ?>" placeholder="e.g. Sensei John Smith (UWA Judo Club)" class="input-text">
+            <input type="text" name="previous_senseis" value="<?= e($user['previous_senseis'] ?? '') ?>" placeholder="e.g. Sensei John Smith (Gold Coast Kyokushin)" class="input-text">
           </label>
         </div>
 
@@ -114,7 +114,7 @@ $weightClasses = judo_weight_classes();
           <label>
             Training Division / Age Group
             <select name="age_group" class="select-box">
-              <?php foreach (['Kids (Under 13)', 'Teens (U13–U18)', 'Adults (Senior)', 'Performance / Shiai'] as $ag): ?>
+              <?php foreach (['Juniors (Under 13)', 'Cadets (Teens 13–17)', 'Seniors (18+)', 'Veterans (35+)'] as $ag): ?>
                 <option value="<?= e($ag) ?>" <?= (($user['age_group'] ?? 'Adults (Senior)') === $ag) ? 'selected' : '' ?>><?= e($ag) ?></option>
               <?php endforeach; ?>
             </select>
@@ -136,7 +136,7 @@ $weightClasses = judo_weight_classes();
             Primary Discipline
             <select name="discipline" class="select-box">
               <?php foreach (supported_disciplines() as $dk => $dl): ?>
-                <option value="<?= e($dk) ?>" <?= (($user['discipline'] ?? 'judo') === $dk) ? 'selected' : '' ?>><?= e($dl) ?></option>
+                <option value="<?= e($dk) ?>" <?= (($user['discipline'] ?? 'kyokushin') === $dk) ? 'selected' : '' ?>><?= e($dl) ?></option>
               <?php endforeach; ?>
             </select>
           </label>
@@ -177,7 +177,7 @@ $weightClasses = judo_weight_classes();
 
         <?php
           $credList = user_credentials($user);
-          $credHelpText = 'Record ranks, coaching accreditations, or professional credentials. A specialist trainer (e.g. strength & fitness coach) does not require a Judo belt rank to hold a Sensei/Trainer profile.';
+          $credHelpText = 'Record ranks, coaching accreditations, or professional credentials. A specialist trainer (e.g. strength & fitness coach) does not require a Kyokushin belt rank to hold a Sensei/Trainer profile.';
           require __DIR__ . '/_credentials_editor.php';
         ?>
 
@@ -199,7 +199,7 @@ $weightClasses = judo_weight_classes();
           </div>
           <label>
             Medical, Allergy or Injury Notes (Asthma, Tape/Strapping, Joint History)
-            <input type="text" name="medical_notes" value="<?= e($user['medical_notes'] ?? '') ?>" placeholder="e.g. Left AC joint history (prefer right ukemi), or carries Ventolin in gear bag" class="input-text">
+            <input type="text" name="medical_notes" value="<?= e($user['medical_notes'] ?? '') ?>" placeholder="e.g. Left AC joint history (modify heavy bag / kumite), or carries Ventolin in gear bag" class="input-text">
           </label>
           <label style="margin-top:8px;">
             General Form &amp; Profile Notes
@@ -342,7 +342,7 @@ $weightClasses = judo_weight_classes();
     <div class="panel">
       <h2>Multi-Portal Passport Export &amp; Import</h2>
       <p class="small muted">
-        Export or import your portable Martial Arts Passport (<code>xten.martial-arts.passport.v1</code>) containing cross-art ranks, syllabus progress, shiai fight records, and training logs across affiliated martial arts or MMA gym portals.
+        Export or import your portable Martial Arts Passport (<code>xten.martial-arts.passport.v1</code>) containing cross-art ranks, syllabus progress, kumite &amp; tournament records, and training logs across affiliated martial arts or MMA gym portals.
       </p>
       <p>
         <a href="<?= e(url('/export/profile.json')) ?>" target="_blank" class="btn-sm">📥 Export Portable Passport (JSON) &rarr;</a>

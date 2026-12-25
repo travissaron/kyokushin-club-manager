@@ -15,7 +15,7 @@ $target = $certUser ?? $user;
 $isSenseiViewingOther = ((int)$target['id'] !== (int)$user['id']);
 $pathway = $fields['pathway'] ?? 'Competition Pathway';
 $points = $fields['points'] ?? '0';
-$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Judo Club');
+$dojo = $fields['dojo'] ?? club_setting('club_name', 'Your Kyokushin Dojo');
 $curGrade = $gradeCtx['current_grade'];
 
 $examinerName = $examiner['name'] ?? 'Head Sensei';
@@ -67,7 +67,7 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
     <div class="cert-body">
       <div class="cert-field-row">
         <div class="cert-field">
-          <label>Judoka Name</label>
+          <label>Karateka Name</label>
           <div class="val highlight"><?= e($target['name']) ?></div>
         </div>
         <div class="cert-field">
@@ -98,8 +98,8 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
           <div class="val"><?= e(format_pathway_label($pathway)) ?></div>
         </div>
         <div class="cert-field">
-          <label>Contest Pathway / Shiai Points</label>
-          <div class="val bold"><?= e($points) ?> Pathway pts <span class="muted small">(Shiai Log: <?= $fightStats['combined_shiai_points'] ?> pts)</span></div>
+          <label>Grading &amp; Kumite Record</label>
+          <div class="val bold"><?= e($points) ?> Pathway pts <span class="muted small">(Kumite Log: <?= $fightStats['combined_shiai_points'] ?> pts)</span></div>
         </div>
       </div>
 
@@ -107,13 +107,13 @@ $qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=' . raw
         <h3>Technical Syllabus &amp; Training Completion</h3>
         <p style="margin-bottom:6px;">
           • <strong>Current Grade (<?= e($curGrade['name']) ?>):</strong> Completed <strong><?= $currentGradeStats['done'] ?> of <?= $currentGradeStats['total'] ?> (<?= $currentGradeStats['pct'] ?>%)</strong> prescribed requirements.
-          <em>(<?= e($curGrade['equivalency'] ?? 'Equates to Judo Australia national standard') ?>)</em>
+          <em>(<?= e($curGrade['equivalency'] ?? 'Kyokushin Grading Syllabus Standard') ?>)</em>
         </p>
         <p style="margin-bottom:6px;">
           • <strong>Overall Shodan (1st Dan) Curriculum:</strong> Completed <strong><?= $stats['done'] ?> of <?= $stats['total'] ?> (<?= $stats['pct'] ?>%)</strong> cumulative syllabus items across Nage-waza, sequential Japanese recitation, Katame-waza, and Kata.
         </p>
         <p style="margin-bottom:0;">
-          • <strong>Recorded Activity:</strong> <strong><?= $trainStats['total_hours'] ?> hrs</strong> across <?= (int)$trainStats['total_sessions'] ?> logged training sessions · <strong><?= $fightStats['total'] ?> shiai bouts</strong> (<?= $fightStats['wins'] ?>W – <?= $fightStats['losses'] ?>L).
+          • <strong>Recorded Activity:</strong> <strong><?= $trainStats['total_hours'] ?> hrs</strong> across <?= (int)$trainStats['total_sessions'] ?> logged training sessions · <strong><?= $fightStats['total'] ?> kumite / tournament bouts</strong> (<?= $fightStats['wins'] ?>W – <?= $fightStats['losses'] ?>L).
         </p>
       </div>
 

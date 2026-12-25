@@ -57,7 +57,7 @@ $ctxLevel = $lastFightCtx['event_level'] ?? 'Club';
 $ctxComp = $lastFightCtx['competition'] ?? '';
 $ctxDiv = $lastFightCtx['division'] ?? '';
 $ctxWeight = isset($lastFightCtx['weight_kg']) && $lastFightCtx['weight_kg'] !== null ? (string)$lastFightCtx['weight_kg'] : '';
-$ctxRuleset = $lastFightCtx['ruleset'] ?? 'IJF';
+$ctxRuleset = $lastFightCtx['ruleset'] ?? 'Knockdown';
 $ctxRulesetVer = $lastFightCtx['ruleset_version'] ?? '2025-01 (2025–2028 Cycle · Yuko restored)';
 $ctxUserRank = !empty($lastFightCtx['user_rank']) ? $lastFightCtx['user_rank'] : $defaultUserRank;
 $byLevel = $fightStats['by_level'] ?? [];
@@ -75,12 +75,12 @@ $levelOrderDisplay = [
     <a href="<?= e(url('/admin')) ?>">Sensei Portal</a> &nbsp;/&nbsp;
     <a href="<?= e(url('/admin/student/' . $targetUser['id'])) ?>"><?= e($targetUser['name']) ?></a> &nbsp;/&nbsp; Fight Record
   <?php else: ?>
-    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Fight Record &amp; Shiai Log
+    <a href="<?= e(url('/')) ?>">Syllabus</a> &nbsp;/&nbsp; Kumite &amp; Tournament Record
   <?php endif; ?>
 </div>
 
 <div class="mod-head">
-  <div class="eyebrow">Shiai &amp; Tournament History · 試合記録</div>
+  <div class="eyebrow">Kumite &amp; Tournament History · 組手記録</div>
   <h1>Fight Record — <?= e($targetUser['name']) ?></h1>
   <p class="lede">
     Comprehensive log of competition bouts, divisions, match times, opponent clubs &amp; ranks, winning techniques,
@@ -158,7 +158,7 @@ $levelOrderDisplay = [
     <?php endforeach; ?>
   </div>
   <p class="small muted" style="margin:10px 0 0;">
-    <em>Tip:</em> Under Judo Australia's National Grading Policy, Senior Dan / Veterans grading points require State Championships, State International Opens, National, Oceania, or IJF events (check the <strong>State</strong> or higher column).
+    <em>Tip:</em> Record tournament bouts across Juniors, Cadets (Teens), Seniors (18+), and Veterans (35+) divisions under Knockdown, Semi-Contact, or Clicker rulesets.
   </p>
 </div>
 
@@ -235,7 +235,7 @@ $levelOrderDisplay = [
     <div class="panel">
       <h2>Recorded Bouts &amp; Event Participation (<?= count($fights) ?>)</h2>
       <?php if (empty($fights)): ?>
-        <p class="muted">No competition bouts or shiai records logged yet. Use the form to record your first bout.</p>
+        <p class="muted">No competition or kumite bouts logged yet. Use the form to record your first bout.</p>
       <?php else: ?>
         <div class="throw-table-wrap">
           <table class="throw-table">
@@ -300,7 +300,7 @@ $levelOrderDisplay = [
                   </details>
                 </td>
                 <td>
-                  <span class="badge" style="font-size:11.5px;"><?= e($f['ruleset'] ?? 'IJF') ?></span>
+                  <span class="badge" style="font-size:11.5px;"><?= e($f['ruleset'] ?? 'Knockdown') ?></span>
                   <?php if (!empty($f['ruleset_version'])): ?>
                     <div class="muted" style="font-size:11px; margin-top:2px;"><?= e($f['ruleset_version']) ?></div>
                   <?php endif; ?>
@@ -417,7 +417,7 @@ $levelOrderDisplay = [
     <div class="panel">
       <h2>Rank-Modified Competition Points Matrix (When Opponent Rank is Considered)</h2>
       <p class="small muted">
-        Aligned with the Judo Australia (2025) &amp; UWA Senior Kyu Grading Points table. Points scale by opponent rank differential
+        Knockdown tournament bout summary and scoring log. Points scale by opponent rank differential
         compared to your current held belt (<strong><?= e(ucfirst(str_replace('-', ' ', $targetUser['belt_rank']))) ?></strong>):
       </p>
       <div class="throw-table-wrap">
@@ -452,7 +452,7 @@ $levelOrderDisplay = [
     <div class="panel">
       <h2>Classical &amp; Modern Raw Scoring Matrix</h2>
       <p class="small muted">
-        Both modern IJF scores and classical Kodokan scores (Koka, Yuko, Chui, Keikoku, Hantei) are supported so historical bouts or rule reintroductions are accurately captured.
+        Supports Knockdown scoring (Ippon, Waza-ari, Hantei, Enchosen) and penalty tracking (Chui, Genten, Hansoku).
       </p>
       <div class="cert-field-row" style="margin-bottom:0;">
         <div>
@@ -585,7 +585,7 @@ $levelOrderDisplay = [
           </label>
           <label>
             Opponent's Club / Affiliation
-            <input type="text" name="opponent_club" placeholder="e.g. UWA Judo Club, Perth Judo" class="input-text">
+            <input type="text" name="opponent_club" placeholder="e.g. Gold Coast Kyokushin, Brisbane Dojo" class="input-text">
           </label>
         </div>
 
@@ -632,13 +632,13 @@ $levelOrderDisplay = [
 
         <label>
           Winning Technique (Kimarite · 決まり技)
-          <input type="text" name="winning_technique" list="judo-techniques-list" placeholder="e.g. Uchi Mata, Seoi Nage, Kesa Gatame, Okuri Eri Jime" class="input-text">
+          <input type="text" name="winning_technique" list="judo-techniques-list" placeholder="e.g. Gedan Mawashi Geri, Chudan Tsuki, Hiza Geri" class="input-text">
           <datalist id="judo-techniques-list">
             <?php foreach ($techniqueNames as $tn): ?>
               <option value="<?= e($tn) ?>"></option>
             <?php endforeach; ?>
           </datalist>
-          <small class="muted">Type to search all Gokyo, Shimmeisho, and Katame-waza techniques, or enter any custom technique.</small>
+          <small class="muted">Type to search all Kyokushin Kihon &amp; Kata techniques, or enter any custom technique.</small>
         </label>
 
         <div id="fight-repeat-warning" style="display:none; padding:10px 12px; border-radius:8px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:12.5px; line-height:1.45;">

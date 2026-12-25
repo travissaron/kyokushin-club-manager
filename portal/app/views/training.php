@@ -16,7 +16,7 @@ $isOther = ((int)$targetUser['id'] !== (int)$user['id']);
 $qSuffix = $isOther ? '?user_id=' . (int)$targetUser['id'] : '';
 $activityTypes = [
     'Dojo Mat Session',
-    'Randori / Shiai',
+    'Kumite / Sparring',
     'Kata Practice',
     'Weights / Strength & Conditioning',
     'Power & Explosive Conditioning',
@@ -518,7 +518,7 @@ $strengthTemplates = $strengthTemplates ?? [];
                       <label>Duration (mins) <input type="number" name="duration_mins" value="<?= (int)$l['duration_mins'] ?>" min="1" class="input-text"></label>
                       <label>Intensity
                         <select name="intensity" class="select-box">
-                          <?php foreach (['Light / Technical', 'Moderate', 'High / Hard Randori', 'Maximal / Competition'] as $intOpt): ?>
+                          <?php foreach (['Light / Technical', 'Moderate', 'High / Hard Kumite', 'Maximal / Competition'] as $intOpt): ?>
                             <option value="<?= e($intOpt) ?>" <?= (($l['intensity'] ?? '') === $intOpt) ? 'selected' : '' ?>><?= e($intOpt) ?></option>
                           <?php endforeach; ?>
                         </select>
@@ -572,7 +572,7 @@ $strengthTemplates = $strengthTemplates ?? [];
 
         <label>
           Session Title / Focus
-          <input type="text" name="title" id="train-title" required placeholder="e.g. Lower Body Power &amp; Gripping, or Evening Randori" class="input-text">
+          <input type="text" name="title" id="train-title" required placeholder="e.g. Kihon, Conditioning 50/50/50 &amp; Kumite" class="input-text">
         </label>
 
         <label>
@@ -596,7 +596,7 @@ $strengthTemplates = $strengthTemplates ?? [];
             <select name="intensity" class="select-box">
               <option value="Light / Technical">Light / Technical</option>
               <option value="Moderate" selected>Moderate</option>
-              <option value="High / Hard Randori">High / Hard Randori</option>
+              <option value="High / Hard Kumite">High / Hard Kumite</option>
               <option value="Maximal / Competition">Maximal / Competition</option>
             </select>
           </label>
@@ -657,7 +657,7 @@ $strengthTemplates = $strengthTemplates ?? [];
 
         <label>
           Notes (Optional)
-          <textarea name="notes" rows="2" placeholder="e.g. Bar speed felt crisp; 5x3min randori rounds with left grip focus."></textarea>
+          <textarea name="notes" rows="2" placeholder="e.g. Bar speed felt crisp; 6x1.5min kumite rounds with low-kick combinations."></textarea>
         </label>
 
         <button type="submit" class="btn primary">+ Log Session</button>

@@ -62,7 +62,7 @@ $searched = ($code !== null && $code !== '');
 
         <div class="cert-field-row">
           <div class="cert-field">
-            <label>Judoka Name</label>
+            <label>Karateka Name</label>
             <div class="val highlight"><?= e($record['student_name']) ?></div>
           </div>
           <div class="cert-field">

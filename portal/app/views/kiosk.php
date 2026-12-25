@@ -17,9 +17,9 @@ foreach ($todayCheckins as $c) {
     $checkedIds[(int)$c['user_id']] = $c;
 }
 $sessionOptions = [
-    'Dojo Mat Session|Junior / Kids Judo Class|60' => '🥋 Junior / Kids Judo Class (60 mins)',
-    'Dojo Mat Session|Teens & Senior Technical Judo|90' => '🥋 Teens & Senior Technical Judo (90 mins)',
-    'Randori / Shiai|Randori & Shiai Squad Session|90' => '🤼 Randori & Shiai Squad Session (90 mins)',
+    'Dojo Mat Session|Juniors (Under 13) Class|60' => '🥋 Juniors (Under 13) Class (60 mins)',
+    'Dojo Mat Session|Cadets, Seniors & Kihon/Kata|90' => '🥋 Cadets, Seniors & Kihon/Kata (90 mins)',
+    'Randori / Shiai|Randori & Shiai Squad Session|90' => '🤼 Kumite & Conditioning Squad (90 mins)',
     'Kata Practice|Kata Practice (Kodomo / Nage / Katame)|60' => '📜 Kata Practice Session (60 mins)',
     'Grading Seminar / Coaching Clinic|Sensei / Coach Teaching Session|90' => '🎓 Sensei / Coach Teaching & Instruction (90 mins)',
     'Weights / Strength & Conditioning|Gym Weights / Strength & Conditioning|60' => '🏋️ Gym Weights / Strength & Conditioning (60 mins)',
@@ -31,7 +31,7 @@ $sessionOptions = [
 <div class="mod-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
   <div>
     <div class="eyebrow">Dojo Entrance Tablet Kiosk · 道場受付 (<?= e(date('l, j F Y')) ?>)</div>
-    <h1 style="margin-bottom:6px;">Judoka Self Sign-In</h1>
+    <h1 style="margin-bottom:6px;">Karateka Self Sign-In</h1>
     <p class="lede" style="margin-bottom:0;">
       Welcome to the dojo! Select your class below and tap your name to sign onto the mat. Your attendance is automatically credited to your Training Log.
     </p>
@@ -188,7 +188,7 @@ $sessionOptions = [
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="checkin">
             <input type="hidden" name="user_id" value="<?= $mid ?>">
-            <input type="hidden" name="session_spec" class="kiosk-session-input" value="Dojo Mat Session|Teens & Senior Technical Judo|90">
+            <input type="hidden" name="session_spec" class="kiosk-session-input" value="Dojo Mat Session|Cadets, Seniors & Kihon/Kata|90">
 
             <?php if ($hasPin): ?>
               <input type="password" name="member_pin" placeholder="4-digit PIN" maxlength="8" required
