@@ -7,7 +7,7 @@
   </p>
 </section>
 
-<div class="card" style="margin-bottom:20px;">
+<div class="card" style="margin-bottom:20px; padding:20px 22px;">
   <h2>Sparring &amp; Conditioning Benchmarks by Grade</h2>
   <p class="small muted">Seniors spar without pads; Juniors wear protective pads. Round counts are a grading guide and remain at the grading panel's discretion.</p>
   <div class="table-wrap" style="overflow-x:auto;">
@@ -33,7 +33,7 @@
 </div>
 
 <div class="grid-2" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
-  <div class="card">
+  <div class="card" style="padding:20px 22px;">
     <h2>Tameshiwari (Board Breaking)</h2>
     <p><?= e($kumite['tameshiwari']['rule']) ?></p>
     <ul>
@@ -42,7 +42,7 @@
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="card">
+  <div class="card" style="padding:20px 22px;">
     <h2>The 100-Man Kumite</h2>
     <p><?= e($kumite['hundred_man']) ?></p>
   </div>

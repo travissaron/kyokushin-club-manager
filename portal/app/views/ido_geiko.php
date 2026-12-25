@@ -9,7 +9,7 @@
 
 <div class="grid-2" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
   <?php foreach ($idoGeiko as $card): ?>
-    <article class="card">
+    <article class="card" style="padding:20px 22px;">
       <h2><?= e($card['title']) ?></h2>
       <p><?= e($card['desc']) ?></p>
     </article>
