@@ -104,7 +104,7 @@ $accentColor = club_setting('accent_color', '#1B2A4A');
     <a href="#curriculum">Syllabus</a>
     <a href="#conditioning">Kumite &amp; Conditioning</a>
     <a href="<?= e(url('/documents')) ?>">Documents</a>
-    <a href="<?= e(url('/login')) ?>" class="btn primary">Karateka Sign In &rarr;</a>
+    <a href="<?= e(url('/login')) ?>" class="btn primary">Sign In &rarr;</a>
   </nav>
 </header>
 
